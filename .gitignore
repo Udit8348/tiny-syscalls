@@ -1,0 +1,46 @@
+# C / C++ build artifacts
+*.d
+*.o
+*.obj
+*.lo
+*.slo
+*.gch
+*.pch
+*.a
+*.lib
+*.la
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.out
+*.dSYM/
+*.gcno
+*.gcda
+*.gcov
+
+# Build directories and generated CMake files
+/build/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+
+# Rust build artifacts (Cargo.lock stays trackable)
+/target/
+**/*.rs.bk
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100/
+.fseventsd/
+.Spotlight-V100/
+.TemporaryItems/
+.Trashes/
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
