@@ -1,20 +1,24 @@
-#![forbid(unsafe_code)]
+use std::io::Read;
+use std::net::TcpListener;
 
 fn main() -> std::io::Result<()> {
-    // Listen on loopback and accept one TCP connection.
-    let listener = std::net::TcpListener::bind("127.0.0.1:7878")?;
+    // listen on loopback and accept one TCP connection
+    let listener = TcpListener::bind("127.0.0.1:7878")?;
 
-    
-    // Accept the first incoming connection
-    // let (_socket, addr) = listener.accept()?;
-    // println!("new client at: {}", addr);
-    
     match listener.accept() {
-        // _socket owns the server's end of connection and is a TCPstream
-        // addr describes the client which was just accepted's network identity and is a SocketAddr
-        Ok((_socket, addr)) => println!("new client: {addr:?}"),
+        Ok((mut socket, addr)) => {
+            println!("new client: {addr:?}");
+
+            let mut buf = [0u8; 8];
+            let n = socket.read(&mut buf)?;
+            println!("read {n} bytes: {:?}", &buf[..n]);
+
+            // let mut data = Vec::new();
+            // socket.read_to_end(&mut data)?;
+            // println!("{} bytes: {:?}", data.len(), data);
+        }
         Err(e) => println!("couldn't get client: {e:?}"),
-    } // addr drops here
+    }
 
     Ok(())
-} // listener drops here
+}
